@@ -44,5 +44,4 @@ yarn build
 
 ## Ссылки
 
-- [GitHub Pages](https://ВАШ_ЛОГИН.github.io/ahj-top-tasks/)
-- [Репозиторий](https://github.com/ВАШ_ЛОГИН/ahj-top-tasks)
+- [GitHub Pages](https://AleksandrMuzhev.github.io/ahj-top-tasks/)
