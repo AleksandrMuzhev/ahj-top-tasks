@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP Tasks</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📋 Трекер задач</h1>
+
+        <div class="add-task">
+            <input type="text" id="task-input" placeholder="Название задачи..." class="task-input">
+            <div class="error-message" id="error-message"></div>
+        </div>
+
+        <div class="tasks-columns">
+            <div class="column pinned-column">
+                <h2>📌 Закреплённые <span id="pinned-count" class="task-count">0</span></h2>
+                <div class="tasks-list" id="pinned-list">
+                    <div class="empty-message">Нет закреплённых задач</div>
+                </div>
+            </div>
+
+            <div class="column all-column">
+                <h2>📝 Все задачи <span id="all-count" class="task-count">0</span></h2>
+                <div class="tasks-list" id="all-list">
+                    <div class="empty-message">Нет задач</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
