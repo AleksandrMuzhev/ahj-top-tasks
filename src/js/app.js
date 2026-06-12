@@ -52,7 +52,7 @@ class App {
         container.innerHTML = '';
         pinnedTasks.forEach(task => {
             const taskElement = this.createTaskElement(task);
-            container.appendChild(taskElement);
+            container.append(taskElement);
         });
     }
 
@@ -68,7 +68,7 @@ class App {
         container.innerHTML = '';
         allTasks.forEach(task => {
             const taskElement = this.createTaskElement(task);
-            container.appendChild(taskElement);
+            container.append(taskElement);
         });
     }
 
@@ -89,9 +89,7 @@ class App {
             this.render();
         });
 
-        div.appendChild(titleSpan);
-        div.appendChild(pinBtn);
-
+        div.append(titleSpan, pinBtn);
         return div;
     }
 
