@@ -15,16 +15,21 @@ class App {
         const input = document.getElementById('task-input');
         const errorDiv = document.getElementById('error-message');
 
+        const addTask = () => {
+            errorDiv.textContent = '';
+            try {
+                this.taskManager.addTask(input.value);
+                input.value = '';
+                this.taskManager.setFilter('');
+                this.render();
+            } catch (err) {
+                errorDiv.textContent = err.message;
+            }
+        };
+
         input.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                errorDiv.textContent = '';
-                try {
-                    this.taskManager.addTask(input.value);
-                    input.value = '';
-                    this.render();
-                } catch (err) {
-                    errorDiv.textContent = err.message;
-                }
+                addTask();
             }
         });
 
@@ -61,7 +66,12 @@ class App {
         const allTasks = this.taskManager.getAllTasks();
 
         if (allTasks.length === 0) {
-            container.innerHTML = '<div class="empty-message">Нет задач</div>';
+            const filterText = this.taskManager.filterText;
+            if (filterText && filterText.trim() !== '') {
+                container.innerHTML = '<div class="empty-message">Нет задач, удовлетворяющих фильтру</div>';
+            } else {
+                container.innerHTML = '<div class="empty-message">Нет задач</div>';
+            }
             return;
         }
 

@@ -12,7 +12,13 @@ class TaskManager {
             throw new Error('Название задачи не может быть пустым');
         }
 
-        const task = new Task(this.nextId++, title.trim(), false);
+        const trimmedTitle = title.trim();
+        const exists = this.tasks.some(task => task.title === trimmedTitle);
+        if (exists) {
+            throw new Error('Такая задача уже существует');
+        }
+
+        const task = new Task(this.nextId++, trimmedTitle, false);
         this.tasks.push(task);
         return task;
     }
@@ -30,12 +36,12 @@ class TaskManager {
     }
 
     getAllTasks() {
-        const pinnedIds = new Set(this.getPinnedTasks().map(t => t.id));
+        // Все незакреплённые задачи
+        let filtered = this.tasks.filter(task => !task.pinned);
 
-        let filtered = this.tasks.filter(task => !pinnedIds.has(task.id));
-
-        if (this.filterText) {
-            const filterLower = this.filterText.toLowerCase();
+        // Применяем фильтр только если есть текст
+        if (this.filterText && this.filterText.trim() !== '') {
+            const filterLower = this.filterText.toLowerCase().trim();
             filtered = filtered.filter(task =>
                 task.title.toLowerCase().startsWith(filterLower)
             );
@@ -45,7 +51,7 @@ class TaskManager {
     }
 
     setFilter(text) {
-        this.filterText = text;
+        this.filterText = text || '';
     }
 
     getAllTasksRaw() {
